@@ -14,7 +14,7 @@ export async function GET(context) {
       pubDate: p.date,
       // Posts are already base-prefixed paths; linked posts are absolute external URLs.
       link: p.href,
-      categories: [...(p.category ? [p.category] : []), ...p.tags],
+      categories: [...p.categories, ...p.tags],
     })),
   });
 }

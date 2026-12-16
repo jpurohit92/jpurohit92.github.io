@@ -1,5 +1,19 @@
 [
   {
+    "title": "Kerberos Integrated Authentication for vCenter Server Using VCF PowerCLI",
+    "description": "VCF Single Sign-On supports multiple identity providers. Learn how to authenticate to vCenter Server with Kerberos using VCF PowerCLI.",
+    "date": "2026-12-16",
+    "url": "https://blogs.vmware.com/cloud-foundation/2026/12/16/kerberos-integrated-authentication-for-vcenter-server-using-vcf-powercli/",
+    "source": "VMware Cloud Foundation Blog",
+    "category": [
+      "Automation",
+      "Developer Experience"
+    ],
+    "tags": [
+      "powercli"
+    ]
+  },
+  {
     "title": "Client-Side SDK Generation with VMware Cloud Foundation OpenAPI Specs",
     "description": "VMware provides first-class developer tooling such as VCF PowerCLI for PowerShell users and the VCF SDK offering Java and Python bindings.",
     "date": "2026-09-07",

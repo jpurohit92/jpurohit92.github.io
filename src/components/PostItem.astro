@@ -5,11 +5,11 @@ import { formatDate, readingLabel, type ListingItem } from '../lib/posts';
 // A post on this site, or a link to content published elsewhere (opens in a new tab).
 interface Props { post: ListingItem; as?: 'h2' | 'h3'; showTags?: boolean; }
 const { post, as: Heading = 'h2', showTags = true } = Astro.props;
-const { title, description, date, category, tags, href, external, source, minutes } = post;
+const { title, description, date, categories, tags, href, external, source, minutes } = post;
 ---
-<li class="post-item" data-category={category ?? ''} data-tags={tags.join('|')}>
+<li class="post-item" data-category={categories.join('|')} data-tags={tags.join('|')}>
   <p class="post-meta">
-    {category && <span class="cat"><Icon name="tag" />{category}</span>}
+    {categories.length > 0 && <span class="cat"><Icon name="tag" />{categories.join(' · ')}</span>}
     <span class="meta-item"><Icon name="calendar" /><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></span>
     {external
       ? <span class="meta-item"><Icon name="link-external" />{source}</span>

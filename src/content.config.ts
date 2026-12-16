@@ -68,7 +68,8 @@ const linked = defineCollection({
     url: z.string().url(),
     source: z.string(), // where it is published, e.g. "VMware Blog"
     tags,
-    category,
+    // One category, or a list when the post belongs under several.
+    category: z.union([category, z.array(category).min(1)]),
     draft: z.boolean().default(false),
   }),
 });
