@@ -146,7 +146,7 @@ const showFilters = posts.length > 0 && (categories.length > 0 || tags.length > 
           const matched = items.filter((el) => {
             const tags = (el.dataset.tags ?? '').split('|');
             return (
-              (!state.category || el.dataset.category === state.category) &&
+              (!state.category || (el.dataset.category ?? '').split('|').includes(state.category)) &&
               (!state.tag || tags.includes(state.tag))
             );
           });

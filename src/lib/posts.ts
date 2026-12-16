@@ -16,7 +16,7 @@ export interface ListingItem {
   title: string;
   description: string;
   date: Date;
-  category?: string;
+  categories: string[];
   tags: string[];
   /** Page on this site for posts, external URL for links. */
   href: string;
@@ -40,7 +40,7 @@ export async function getListing(): Promise<ListingItem[]> {
       title: p.data.title,
       description: p.data.description,
       date: p.data.date,
-      category: p.data.category,
+      categories: p.data.category ? [p.data.category] : [],
       tags: p.data.tags,
       href: url(`/blog/${p.id}/`),
       external: false,
@@ -52,7 +52,7 @@ export async function getListing(): Promise<ListingItem[]> {
       title: l.data.title,
       description: l.data.description,
       date: l.data.date,
-      category: l.data.category,
+      categories: [l.data.category].flat(),
       tags: l.data.tags,
       href: l.data.url,
       external: true,
@@ -99,7 +99,7 @@ export const readingLabel = (minutes: number) => `${minutes} min read`;
 
 export interface Facet { name: string; count: number }
 
-type Tagged = { category?: string; tags: string[] };
+type Tagged = { categories: string[]; tags: string[] };
 
 const facets = (values: string[], sort: 'alpha' | 'count'): Facet[] => {
   const counts = new Map<string, number>();
@@ -110,7 +110,7 @@ const facets = (values: string[], sort: 'alpha' | 'count'): Facet[] => {
 
 /** Categories with item counts, A-Z. */
 export const categoryFacets = (items: Tagged[]): Facet[] =>
-  facets(items.map((i) => i.category).filter((c): c is string => Boolean(c)), 'alpha');
+  facets(items.flatMap((i) => i.categories), 'alpha');
 
 /** Tags with item counts, most used first (then A-Z). */
 export const tagFacets = (items: Tagged[]): Facet[] => facets(items.flatMap((i) => i.tags), 'count');

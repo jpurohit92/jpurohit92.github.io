@@ -38,4 +38,4 @@ in a new tab.
 }
 ```
 
-`draft: true` hides an entry. `category` is required for linked posts; `tags` is optional.
+`draft: true` hides an entry. `category` is required for linked posts: one name, or a list such as `["Automation", "Developer Experience"]` to file it under several. `tags` is optional.
